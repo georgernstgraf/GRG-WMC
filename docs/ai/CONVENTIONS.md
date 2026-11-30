@@ -28,6 +28,19 @@ Follow these without question. Do not deviate unless explicitly told.
 - Deployment demos: `vite build` → backend serves `/static` + `/api` one origin (no split-brain).
 - Code style per root AGENTS.md (4-space HTML, CSS nesting, ES6+, `===`, camelCase/PascalCase, German comments where established).
 
+## Übungs- vs. Prüfungsmaterial (GILT IMMER)
+- **Übungsmaterial ist immer anspruchsvoller als der Test/die Prüfung, die es
+  vorbereitet — mit GLEICHEM Themenset, je Aufgabe einem kleinen Extraschritt,
+  nie anderen Inhalten.** (Konvention 2026-11-30, Georg; Kanonisch gepflegt in
+  `GRG-WMC-T/docs/ai/CONVENTIONS.md`.)
+- **Kein TypeScript** in Übungs-/Kolloquiums-Material dieser Art — plain
+  JavaScript, Runtime Deno (`deno task test`, `@std/assert`, `deno.lock` committed).
+- Übungs-Muster `Übungen/tdd_<topic>_deno/`: Stub-File (`arrays.js`, vom Lint
+  ausgenommen), gesperrte Tests, fixe Daten, `Aufgabe.md`, `musterloesung/`.
+  Staffel 4BKIF-Kolloquium Dezember 2026: `tdd_arrays_deno` (allgemein, schwer)
+  → `tdd_klasseliste_deno` (gleiche 7 Inhalte + Extraschritt) → Kolloquium
+  `GRG-WMC-T/Kolloquium/2026-12_4bkif_deno_arrays/` (leicht).
+
 ## Testing
 - Jahr 2: Vitest + React Testing Library; test role/query not implementation; API mocks via MSW or fetch stub.
 - Referenz-App `react_deno_hono`: Deno-Toolchain (`deno test` + RTL + happy-dom, `deno check/lint/fmt`, Vite via `deno run`); der unterrichtliche Jahr-2-Pfad bleibt Node/npm + Vitest.
