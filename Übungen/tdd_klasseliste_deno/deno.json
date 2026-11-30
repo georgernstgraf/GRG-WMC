@@ -1,0 +1,15 @@
+{
+  "tasks": {
+    "test": "deno test",
+    "watch": "deno test --watch",
+    "lint": "deno lint"
+  },
+  "lint": {
+    "exclude": [
+      "arrays.js"
+    ]
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@^1.0.0"
+  }
+}
