@@ -2,7 +2,10 @@
 
 ## REACT
 
-- Schulungsunterlagen-Repo: <https://hoa-spg.github.io/react/>
+- Wir verwenden den React-Kurs von <https://github.com/hoa-spg/react>
+  (online lesbar unter <https://hoa-spg.github.io/react/>).
+- Das GRG-WMC Repo wird dazu nur zum Book-keeping verwendet
+  (Aufgabenliste, Termine) — die Kursmaterialien selbst liegen im Kurs-Repo.
 - Teil der Benotung: Ihr Webprojekt im WMC Repo. Für eine positive Note auf das abgegebene Projekt ist eine kontinuierliche Commit‑Praxis über das gesamte restliche Semester hindurch Voraussetzung.
 
 ## Aufgaben
