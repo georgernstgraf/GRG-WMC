@@ -9,6 +9,11 @@
 - 2026-09-29: „Über mich"-Seite (HTML) → [2026-09-29_html-basics/](./2026-09-29_html-basics/)
 - 2026-09-15: Setup lauffähig präsentieren & Repo-Link mailen → [2026-09-15_tooling-git/](./2026-09-15_tooling-git/)
 
+## Tests
+
+- 2026-12-01: Wissensüberprüfung CSS-Selektoren & Flexbox — Angabe, Lösungen, Klassenauswertung → [2026-12-01_knowledge/](./2026-12-01_knowledge/)
+- 2026-10-20: Wissensüberprüfung Tooling/Git, HTML, CSS-Basics — Angabe, Lösungen, Klassenauswertung → [2026-10-20_Test/](./2026-10-20_Test/)
+
 ## 2026-11-24: flexbox
 
 - guide auf css-tricks

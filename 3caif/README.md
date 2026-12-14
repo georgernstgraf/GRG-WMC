@@ -24,6 +24,11 @@ besser: unterricht/KM3-04-css-selektoren
 nochmal html folie, kleine aufgabe (über mich / bzw. CV)
 und css-basics bis zum inline style ...
 
+## Tests
+
+- 2026-12-01: Wissensüberprüfung CSS-Selektoren & Flexbox — Angabe, Lösungen, Klassenauswertung → [2026-12-01_knowledge/](./2026-12-01_knowledge/)
+- 2026-10-20: Wissensüberprüfung Tooling/Git, HTML, CSS-Basics, Formulare — Angabe, Lösungen, Klassenauswertung → [2026-10-20_knowledge/](./2026-10-20_knowledge/)
+
 ## Noten
 
 50% Mitarbeit (In der Stunde, Hausaufgaben)
