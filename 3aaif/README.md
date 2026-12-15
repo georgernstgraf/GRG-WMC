@@ -2,6 +2,7 @@
 
 ## Aufgaben
 
+- ab 2026-12-15: https://cssgridgarden.com/ SELBER machen und screenshot committen bis 22.12. 00:00
 - 2026-11-24: unterricht/KM3-05-flexbox/ die aufgabe dort bis 30.11. 23:59. Der Screenshot von flexbox-froggy ist bis 2026-11-24 17:55 abzugeben (Schulübung)
 - 2026-10-20: Unterlagen/css/SELECTORS ANSEHEN → [Unterlagen/css/SELECTORS/](../Unterlagen/css/SELECTORS/)
 - 2026-10-13: „Über mich"-Seite mit Box-Model/`box-sizing`/Einheiten erweitern → [2026-10-13_border_box/](./2026-10-13_border_box/)
@@ -11,8 +12,13 @@
 
 ## Tests
 
+- 2027-01-12: Wissensüberprüfung css grid + position
 - 2026-12-01: Wissensüberprüfung CSS-Selektoren & Flexbox — Angabe, Lösungen, Klassenauswertung → [2026-12-01_knowledge/](./2026-12-01_knowledge/)
 - 2026-10-20: Wissensüberprüfung Tooling/Git, HTML, CSS-Basics — Angabe, Lösungen, Klassenauswertung → [2026-10-20_Test/](./2026-10-20_Test/)
+
+## 2026-12-15: flex grid
+
+- guide auf css-tricks
 
 ## 2026-11-24: flexbox
 
