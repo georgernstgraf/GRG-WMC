@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weihnachtsbaum – nur CSS</title>
+    <link rel="stylesheet" href="baum.css">
+</head>
+
+<body>
+
+<div class="szene" role="img"
+     aria-label="Ein geschmückter Weihnachtsbaum mit funkelnden Lichtern, glänzenden Kugeln, einem Stern oben und fallendem Konfetti.">
+
+    <div class="baum">
+        <div class="stamm"></div>
+        <div class="ebene ebene-1"></div>
+        <div class="ebene ebene-2"></div>
+        <div class="ebene ebene-3"></div>
+
+        <div class="stern">
+            <span class="stern-glow"></span>
+            <span class="stern-form"></span>
+        </div>
+
+        <!-- Lichterkette: Position, Farbe, Reihenfolge (--i) steuern Position und Delay -->
+        <span class="licht" style="--x: 50%; --y: 12%; --i: 0;  --c: #fff3c4"></span>
+        <span class="licht" style="--x: 44%; --y: 21%; --i: 1;  --c: #ffd166"></span>
+        <span class="licht" style="--x: 56%; --y: 21%; --i: 2;  --c: #ff6b6b"></span>
+        <span class="licht" style="--x: 39%; --y: 29%; --i: 3;  --c: #7ae7ff"></span>
+        <span class="licht" style="--x: 50%; --y: 31%; --i: 4;  --c: #fff3c4"></span>
+        <span class="licht" style="--x: 61%; --y: 29%; --i: 5;  --c: #ffd166"></span>
+        <span class="licht" style="--x: 40%; --y: 34%; --i: 6;  --c: #ff6b6b"></span>
+        <span class="licht" style="--x: 60%; --y: 34%; --i: 7;  --c: #7ae7ff"></span>
+        <span class="licht" style="--x: 30%; --y: 44%; --i: 8;  --c: #fff3c4"></span>
+        <span class="licht" style="--x: 42%; --y: 46%; --i: 9;  --c: #ffd166"></span>
+        <span class="licht" style="--x: 58%; --y: 46%; --i: 10; --c: #ff6b6b"></span>
+        <span class="licht" style="--x: 70%; --y: 44%; --i: 11; --c: #fff3c4"></span>
+        <span class="licht" style="--x: 22%; --y: 53%; --i: 12; --c: #7ae7ff"></span>
+        <span class="licht" style="--x: 35%; --y: 54%; --i: 13; --c: #ffd166"></span>
+        <span class="licht" style="--x: 50%; --y: 55%; --i: 14; --c: #fff3c4"></span>
+        <span class="licht" style="--x: 65%; --y: 54%; --i: 15; --c: #ff6b6b"></span>
+        <span class="licht" style="--x: 78%; --y: 53%; --i: 16; --c: #ffd166"></span>
+        <span class="licht" style="--x: 30%; --y: 62%; --i: 17; --c: #ff6b6b"></span>
+        <span class="licht" style="--x: 50%; --y: 64%; --i: 18; --c: #7ae7ff"></span>
+        <span class="licht" style="--x: 70%; --y: 62%; --i: 19; --c: #fff3c4"></span>
+        <span class="licht" style="--x: 20%; --y: 72%; --i: 20; --c: #ffd166"></span>
+        <span class="licht" style="--x: 36%; --y: 73%; --i: 21; --c: #fff3c4"></span>
+        <span class="licht" style="--x: 50%; --y: 74%; --i: 22; --c: #ff6b6b"></span>
+        <span class="licht" style="--x: 64%; --y: 73%; --i: 23; --c: #7ae7ff"></span>
+        <span class="licht" style="--x: 80%; --y: 72%; --i: 24; --c: #ffd166"></span>
+        <span class="licht" style="--x: 28%; --y: 83%; --i: 25; --c: #fff3c4"></span>
+        <span class="licht" style="--x: 43%; --y: 84%; --i: 26; --c: #ffd166"></span>
+        <span class="licht" style="--x: 57%; --y: 84%; --i: 27; --c: #ff6b6b"></span>
+        <span class="licht" style="--x: 72%; --y: 83%; --i: 28; --c: #7ae7ff"></span>
+
+        <!-- Kugeln: pendeln über rotate um ihren Aufhängepunkt, Hover lässt sie glühen -->
+        <span class="kugel" style="--x: 36%; --y: 43%; --farbe: #e63946; --dauer: 4.4s; --i: 0"></span>
+        <span class="kugel" style="--x: 64%; --y: 42%; --farbe: #ffd166; --dauer: 5.6s; --i: 1"></span>
+        <span class="kugel" style="--x: 48%; --y: 59%; --farbe: #4cc9f0; --dauer: 4.9s; --i: 2"></span>
+        <span class="kugel" style="--x: 27%; --y: 66%; --farbe: #f72585; --dauer: 5.3s; --i: 3"></span>
+        <span class="kugel" style="--x: 72%; --y: 66%; --farbe: #e63946; --dauer: 4.7s; --i: 4"></span>
+        <span class="kugel" style="--x: 43%; --y: 77%; --farbe: #c9d6e3; --dauer: 5.9s; --i: 5"></span>
+        <span class="kugel" style="--x: 61%; --y: 79%; --farbe: #ffd166; --dauer: 4.2s; --i: 6"></span>
+    </div>
+
+    <!-- Konfetti: --x ist die Startspalte, alles andere regeln :nth-child-Varianten -->
+    <div class="konfetti" aria-hidden="true">
+        <span style="--x: 3%"></span>
+        <span style="--x: 9%"></span>
+        <span style="--x: 15%"></span>
+        <span style="--x: 22%"></span>
+        <span style="--x: 28%"></span>
+        <span style="--x: 34%"></span>
+        <span style="--x: 40%"></span>
+        <span style="--x: 45%"></span>
+        <span style="--x: 50%"></span>
+        <span style="--x: 55%"></span>
+        <span style="--x: 60%"></span>
+        <span style="--x: 65%"></span>
+        <span style="--x: 70%"></span>
+        <span style="--x: 76%"></span>
+        <span style="--x: 81%"></span>
+        <span style="--x: 86%"></span>
+        <span style="--x: 91%"></span>
+        <span style="--x: 96%"></span>
+        <span style="--x: 6%"></span>
+        <span style="--x: 19%"></span>
+        <span style="--x: 31%"></span>
+        <span style="--x: 47%"></span>
+        <span style="--x: 63%"></span>
+        <span style="--x: 74%"></span>
+        <span style="--x: 88%"></span>
+        <span style="--x: 99%"></span>
+    </div>
+</div>
+</body>
+
+</html>
