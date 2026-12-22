@@ -276,7 +276,7 @@
       // Erst aufräumen, wenn KEIN Panel mehr offen ist — close-Events
       // kommen asynchron und dürfen den Lock des Nachfolge-Panels nicht
       // entfernen.
-      var offen = (dialog.open) || (anderes && anderes.dialog.open);
+      var offen = (dialog.open) || (anderes && anderes.dialog && anderes.dialog.open);
       if (!offen) {
         html.classList.remove("site-locked");
         toggle.focus();
@@ -285,7 +285,7 @@
 
     toggle.addEventListener("click", function () {
       if (dialog.open) { dialog.close(); return; }
-      if (anderes && anderes.dialog.open) { anderes.dialog.close(); }
+      if (anderes && anderes.dialog && anderes.dialog.open) { anderes.dialog.close(); }
       html.classList.add("site-locked");
       dialog.showModal(); // Fokus wandert von selbst ins Panel
       toggle.setAttribute("aria-expanded", "true");
