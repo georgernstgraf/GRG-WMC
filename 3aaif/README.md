@@ -10,6 +10,10 @@
 - 2026-09-29: „Über mich"-Seite (HTML) → [2026-09-29_html-basics/](./2026-09-29_html-basics/)
 - 2026-09-15: Setup lauffähig präsentieren & Repo-Link mailen → [2026-09-15_tooling-git/](./2026-09-15_tooling-git/)
 
+## Projekt
+
+- [WS-Projekt: Persönliche Website](../WS-Projekt.md) — Abgabe **2027-01-23 00:00**
+
 ## Tests
 
 - 2027-01-12: Wissensüberprüfung css grid + position

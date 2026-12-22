@@ -12,6 +12,10 @@
 - 2026-09-15: Setup präsentieren, GitHub-Repo `WMC` anlegen, `index.html` pushen, Repo-Link mailen → [2026-09-15_tooling-git/](./2026-09-15_tooling-git/)
 - 2026-09-08: GitHub-Account + Repo `WMC` (public, mit README), Repo-Link mailen, beide Repos klonen → [2026-09-08__welcome/](./2026-09-08__welcome/)
 
+## Projekt
+
+- [WS-Projekt: Persönliche Website](../WS-Projekt.md) — Abgabe **2027-01-23 00:00**
+
 # 2026-11-17 CSS
 https://flukeout.github.io/ (CSS Diner)
 

@@ -88,6 +88,7 @@ Beispielprojekte, Übungen und Lösungen. WMC wird in zwei Blöcken unterrichtet
 
 | Datei | Beschreibung |
 |---|---|
+| [`WS-Projekt.md`](./WS-Projekt.md) | Angabe zum Jahr-1-WS-Projekt (Persönliche Website, 3aaif/3caif), Abgabe 2027-01-23 00:00 |
 | [`PROJEKT.md`](./PROJEKT.md) | Angabe zum Jahr-1-Abschlussprojekt (Webapp, SS) |
 | [`PEER_REVIEW.md`](./PEER_REVIEW.md) | Vorlage für Peer-Feedback zu Website-Projekten |
 | [`AGENTS.md`](./AGENTS.md) | Coding Guidelines für KI-Assistenten (Code-Style, Projektstruktur) |
