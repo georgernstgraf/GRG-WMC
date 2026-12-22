@@ -1,3 +1,16 @@
+---
+type: Pitfalls
+title: PITFALLS — GRG-WMC
+description: Fallstricke und nicht offensichtliche Zwänge
+tags: [wmc, pitfalls]
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:51:03Z}
+verified: { by: opencode/knowledge-persistence, at: 2026-12-22T14:51:03Z }
+status: stable
+sources:
+  - id: issue-21
+    resource: https://github.com/georgernstgraf/GRG-WMC/issues/21
+    title: Lernplattform: Docs-Seitenleisten aus Lesson-Manifest (Navigation links, Inhaltsverzeichnis rechts) + Landing Page
+---
 # Pitfalls
 
 Things that do not work, subtle bugs, and non-obvious constraints.
@@ -17,3 +30,7 @@ Read this file carefully before making changes in affected areas.
 - Vite 8 + `@deno/vite-plugin` (1.0.x): Das Plugin erlaubt per Peer-Dependency nur Vite 5–7; der Build bricht mit `Could not find package 'esbuild'`. Für eine reine npm-Frontend-App **ohne** JSR-Importe im Browser-Code ist das Plugin nicht nötig — `deno run -A npm:vite` mit `"nodeModulesDir": "auto"` und `@vitejs/plugin-react` funktioniert (verifiziert mit Vite 8.3.6/React 19.3).
 - `deno test` + React Testing Library braucht ein DOM: `@happy-dom/global-registrator` per `--preload` registrieren (`GlobalRegistrator.register()`), danach `IS_REACT_ACT_ENVIRONMENT = true` setzen und mit `--allow-env --allow-read` laufen lassen (siehe `Beispielprojekte/react_deno_hono/src/test/setup.ts`).
 - `deno lint`/`deno fmt` finden in einem **Nicht-Git-Verzeichnis** keine Zieldateien (`No target files found`); explizite Pfade oder ein Git-Checkout nötig. Betrifft Wegwerf-Demos unter `/tmp`, nicht das Repo.
+- **Drucken mit offenem Panel schneidet nach Seite 1 ab (2026-12-22, #21).** Der Scroll-Lock der Docs-Panels setzt `overflow: hidden` am `<html>` — beim Drucken bricht das Paging nach der ersten Seite ab. `lesson.css` setzt im `@media print` den Lock zurück (`html.site-locked { overflow: visible !important; scrollbar-gutter: auto }`) und versteckt Panels/Toggles. Zweitfall: Lock **ohne** `scrollbar-gutter: stable` lässt die Spalte um die Scrollbreite springen und `tables.js` misst nicht neu (es horcht nur auf `resize`/`fonts.ready`).
+- **Headless-Chrome-Screenshot malt fixe Elemente über den Modal-Top-Layer (2026-12-22, #21).** In `--headless=new --screenshot`-Captures standen die `.site-chrome`-Toggles und der Badge scheinbar **über** dem offenen `<dialog>` (inkl. Backdrop). Das ist ein Capture-Artefakt: `dialog.matches(":modal")` war `true`, der Fokus saß im Panel (`document.activeElement`). Top-Layer-Aussagen per `:modal`/DOM-Check mit `--virtual-time-budget` verifizieren, nicht per Screenshot.
+- **`scrollWidth === innerWidth` täuscht bei klassischen Scrollbars und offenem Panel (2026-12-22, #21).** Headless-Chrome unter Linux reserviert standardmäßig 15 px Scrollbar (`documentElement.clientWidth = innerWidth - 15`); mit `--hide-scrollbars` ist `innerWidth = clientWidth`, aber während `html.site-locked` reserviert `scrollbar-gutter: stable` weiter 15 px Gutter — `documentElement.scrollWidth` misst dann 1425 statt `innerWidth` 1440 (geschlossen 1440 = 1440). Kein Horizontal-Überlauf ist `scrollWidth <= innerWidth` bzw. geschlossen `scrollWidth === clientWidth`; Gleichheit mit `innerWidth` nicht bei offenem Panel verlangen.
+- **Bootstrap-Ahnenproben 404en erwartbar (2026-12-22, #21).** Jede verschachtelte `unterricht/.../lesson.html` erzeugt auf dem Weg zu `assets/loader.js` zwei 404/`net::ERR_ABORTED`-Proben (`/unterricht/<lesson>/assets/loader.js`, `/unterricht/assets/loader.js`); Headless-Chrome fragt zusätzlich `/favicon.ico` (404, das Repo hat keins). Bei der Konsole-/Request-Prüfung diese erwartbaren Treffer herausfiltern — alles andere muss leer sein.

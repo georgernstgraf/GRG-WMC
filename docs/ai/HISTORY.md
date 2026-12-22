@@ -1,3 +1,11 @@
+---
+type: History Archive
+title: HISTORY — GRG-WMC
+description: Archiv abgelöster Entscheidungen und Einträge (append-only)
+tags: [wmc, history]
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:51:03Z}
+status: stable
+---
 # History
 
 Chronological archive of superseded decisions and pruned entries.

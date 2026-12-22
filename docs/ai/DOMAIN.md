@@ -1,3 +1,11 @@
+---
+type: Domain Notes
+title: DOMAIN — GRG-WMC
+description: Fachliche und schulformbezogene Regeln (EB, WMC, Jahr 1/2, POS)
+tags: [wmc, domain]
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:51:03Z}
+status: stable
+---
 # Domain Knowledge
 
 Business rules and domain relationships not obvious from code.

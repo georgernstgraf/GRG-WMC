@@ -1,13 +1,33 @@
+---
+type: State
+title: STATE — GRG-WMC
+description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
+tags: [wmc, status]
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:51:03Z}
+status: stable
+sources:
+  - id: issue-21
+    resource: https://github.com/georgernstgraf/GRG-WMC/issues/21
+    title: Lernplattform: Docs-Seitenleisten aus Lesson-Manifest (Navigation links, Inhaltsverzeichnis rechts) + Landing Page
+---
 # Project State
 
 Current status as of 2026-12-22.
 
 ## Current Focus
-**Lernplattform (#7):** Der Markdown-SPA-Viewer ist durch einen **statischen Navigator** `index.html` ersetzt; GitHub Pages veröffentlicht nur `index.html`, `assets/` und `unterricht/` (`.github/workflows/pages.yml`, `build_type: workflow`). Der Navigator verlinkt die Prepared Lessons `KM3-01`–`KM3-06` unter `unterricht/KM3-<NN>-<slug>/` (Retrofit 2026-10-05).
+**Lernplattform (#21, closing):** Die Lernplattform nutzt das Docs-Sidebar-Muster aus GRG-PMM: Das Lesson-Manifest `assets/lessons.js` (3 Gruppen, 8 Lessons) ist die einzige Quelle; `assets/nav.js` rendert daraus die Landing-Liste auf Root-`index.html` und die zwei Klappenpanels (☰ Navigation links, ≡ In-Page-TOC rechts) auf Landing und `unterricht/`-Seiten (#21). GitHub Pages veröffentlicht nur `index.html`, `assets/` und `unterricht/` (`.github/workflows/pages.yml`). Neue Lessons werden im Manifest eingetragen.
 
 Mini-Hono-Referenz (#3) ist als lauffähiger Rumpf in `Beispielprojekte/hono_on_deno/` gebaut; der React-Referenzshop `Beispielprojekte/react_deno_hono/` konsumiert diese API (React 19, Pico CSS, Vite 8 auf Deno, `deno test`). Nächster Fokus: Jahr-2-Tooling (Node/Vite) + optionale #3-Restteile (JWT, RFC-7807, WS).
 
 ## Completed (this cycle)
+- [x] 2026-12-22 — #21 (closing) **Docs-Seitenleisten aus Lesson-Manifest + Landing Page**:
+      `assets/lessons.js` (3 Gruppen, 8 Lessons), `assets/nav.js` (GRG-PMM-Code
+      byte-identisch), `assets/loader.js` (`lessons.js` vor `nav.js`), Docs-Panels-CSS
+      in `assets/lesson.css` (Negative-Margin `-2rem`, Body-/Mono-Schrift des Repos,
+      `.panel-toggle` 2.75rem), `index.html` als Landing Page mit `#lesson-index`.
+      Verifiziert: Manifest-Probe, `nav.js`-Diff leer, Headless-Chrome 1–11 lokal `/`
+      und unter simulierter Pages-Basis `/GRG-WMC/` (375/1440 px, hell/dunkel inkl.
+      System-Dunkelmodus + Toggle), Live-URL nach Pages-Deploy HTTP 200.
 - [x] 2026-12-22 — #19 **SA-01 CSS-Animationen** (`unterricht/SA-01-css-animationen/`:
       `baum.html`, `baum.css`, `lesson.html`): kleine schulautonome
       Weihnachtsstunde (bewusst ohne 90-Minuten-Vorgabe und ohne `aufgabe.md`);

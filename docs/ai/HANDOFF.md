@@ -1,3 +1,15 @@
+---
+type: Handoff
+title: HANDOFF — GRG-WMC
+description: Offene Aufgaben und Kontext für die nächste Sitzung
+tags: [wmc, handoff]
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:51:03Z}
+status: stable
+sources:
+  - id: issue-21
+    resource: https://github.com/georgernstgraf/GRG-WMC/issues/21
+    title: Lernplattform: Docs-Seitenleisten aus Lesson-Manifest (Navigation links, Inhaltsverzeichnis rechts) + Landing Page
+---
 # Handoff
 
 Branch: main
@@ -16,6 +28,17 @@ Branch: main
 - [ ] POS-Abstimmung (Auth/REST-Design, produktive Projekt-API) mit Kolleg:innen — orga-seitig, Ergebnis in `lehrplan/jg2-einheiten.md` → Offene Punkte eintragen.
 
 ## Kontext für die nächste Session
+- **Docs-Seitenleisten + Landing Page (2026-12-22, #21):** Die Lernplattform
+  nutzt das Docs-Sidebar-Muster aus GRG-PMM (#65). Lesson-Manifest
+  `assets/lessons.js` (3 Gruppen, 8 Lessons) ist die einzige Quelle; `assets/nav.js`
+  (Code ab `(function () {` byte-identisch mit GRG-PMM) rendert die Landing-Liste
+  auf Root-`index.html` sowie die Klappenpanels (☰ Navigation links, ≡ In-Page-TOC
+  rechts) auf Landing und `unterricht/`-Seiten; `assets/loader.js` lädt `lessons.js`
+  vor `nav.js`. Neue Lessons im selben Commit im Manifest eintragen (nicht mehr im
+  `index.html`); Kohortenkopien und Standalone-Demos ohne Loader bleiben ohne Panels.
+  Verifiziert: Manifest-Probe, `nav.js`-Diff leer, Headless-Chrome 1–11 lokal `/`
+  und unter simulierter Pages-Basis `/GRG-WMC/` (375/1440 px, hell/dunkel inkl.
+  System-Dunkelmodus + Toggle), Live-URL nach Pages-Deploy HTTP 200.
 - **SA-01 CSS-Animationen (2026-12-22, #19):** kleine schulautonome
   Weihnachtsstunde, bewusst ohne 90-Minuten-Vorgabe und ohne `aufgabe.md`
   (Abweichung vom create-lesson-Skill, mit Georg abgesprochen).

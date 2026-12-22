@@ -1,7 +1,28 @@
+---
+type: Decisions
+title: DECISIONS — GRG-WMC
+description: Aktive Entscheidungen — Architektur, Lernplattform, Toolchain
+tags: [wmc, decisions]
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:51:03Z}
+verified: { by: opencode/knowledge-persistence, at: 2026-12-22T14:51:03Z }
+status: stable
+sources:
+  - id: issue-21
+    resource: https://github.com/georgernstgraf/GRG-WMC/issues/21
+    title: Lernplattform: Docs-Seitenleisten aus Lesson-Manifest (Navigation links, Inhaltsverzeichnis rechts) + Landing Page
+---
 # Decisions
 
 Active architectural and technical decisions still in force.
 Superseded decisions are relocated to HISTORY.md.
+
+## 2026-12-22: Docs-Seitenleisten aus Lesson-Manifest; Landing Page (#21)
+
+- **Choice:** Die Lernplattform bekommt das Docs-Sidebar-Muster aus GRG-PMM (#65): links die globale Lesson-Navigation, rechts das In-Page-TOC (h2+h3) als zwei **klappbare Overlay-Panels** (natives `<dialog>` + `showModal()`, Standard zu, immer sichtbare Toggles in `.site-chrome`). Datenquelle für Landing-Liste, Navigation und Aktuell-Markierung ist das neue Lesson-Manifest `assets/lessons.js` (3 Gruppen, 8 Lessons; je Lesson `path`/`title`/`blurb`/`group`, ein Pfad pro Zeile); die Root-`index.html` wird zur **Landing Page**, deren Liste `assets/nav.js` aus dem Manifest rendert. `assets/nav.js` ist ab `(function () {` byte-identisch mit GRG-PMM (Herkunft im Kopfkommentar); `assets/loader.js` lädt `lessons.js` vor `nav.js`. Neue Lessons werden im selben Commit im Manifest eingetragen statt im Navigator-HTML.
+- **Reason:** (1) Eine Quelle für Landing, Sidebar und Scrollspy-Markierung; das Gating über dekodierten Pfadvergleich gegen `__SITE_ROOT__` lässt nur Landing und `unterricht/`-Seiten Panels bekommen — Kohortenkopien und Standalone-Demos bleiben unangetastet. (2) Beamer-Nutzung: zugeklappte Panels halten die 56rem-Lesespalte frei; Overlay statt Push vermeidet die tables.js-Neumessung (misst nur bei resize/fonts.ready). (3) Repo-Anpassungen: Body-Padding `2rem` (Negative-Margin `.site-chrome` `-2rem`), Dialog in Body-Schrift, Mono-Stack des Repos, `.panel-toggle` `2.75rem` (44-px-Regel der AGENTS.md).
+- **Considered:** Handgepflegte Lesson-Tabelle im `index.html` behalten (verworfen — drei Pflegestellen, Drift); Push-Sidebars (verworfen — verschieben die Lesespalte, tables.js misst nicht neu); `nav.js` je Repo anpassen (verworfen — Herkunftsregel: Änderungen zuerst in GRG-PMM, Code byte-identisch).
+- **Tradeoff:** Die Landing-Liste braucht JavaScript (No-JS bekommt einen Hinweis); natives `<dialog>` setzt HTMLDialogElement voraus (Altbrowser behalten das alte Layout); Kohortenkopien unter `<klasse>/…` haben bewusst keine Panels.
+- **Issue:** #21
 
 ## 2026-10-05: Layout-Retrofit auf create-lesson v2 + lehrplan v2 (Ordner-/Dateinamen)
 - **Choice**: (1) Prepared Lessons liegen **flach** unter `unterricht/<PREFIX>-<NN>-<slug>/` (`KM<#>`/`SA`) mit `lesson.html` + Tages-README-Vorlage `.md` (vorher `unterricht/prepared-lessons/NN-slug.html`). (2) Die Planungsdateien `jg1-/jg2-einheiten.md` liegen im **`lehrplan/`-Root** (vorher `unterricht/WMC/`). (3) Root-`index.html` ist der **Navigator** der Lernplattform (vorher README-Renderer via CDN); der neue Workflow `.github/workflows/pages.yml` deployt nur `index.html` + `assets/` + `unterricht/`. (4) Lesson-Header sind kohortenagnostisch (`Lektion KM3-01 · Thema`; keine Klasse/Semester/UE).
