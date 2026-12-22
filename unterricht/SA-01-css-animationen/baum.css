@@ -55,6 +55,24 @@ body {
     }
 }
 
+.zurueck {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 20;
+    padding: .45rem .8rem;
+    border: 1px solid #ffffff33;
+    border-radius: 999px;
+    background: #0b1a2ecc;
+    color: #cfe3ff;
+    font: 500 .9rem/1 system-ui, sans-serif;
+    text-decoration: none;
+
+    &:hover {
+        background: #16345a;
+    }
+}
+
 /* ---------- Baum: drei Dreiecke übereinander, alles in % der Baumgröße ---------- */
 
 .baum {

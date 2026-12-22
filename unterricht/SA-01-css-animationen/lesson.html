@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion SA-01 · CSS-Animationen</title>
+<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","quiz.js,theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})()})();</script>
+</head>
+<body>
+
+<header class="meta">
+  <button type="button" class="theme-toggle" id="theme-toggle"
+          aria-pressed="false">Dunkel</button>
+  <span class="kicker">Lektion SA-01 · CSS-Animationen</span>
+  <h1>Der Baum lebt – ohne JavaScript</h1>
+  <p class="subtitle">Lichter funkeln, Kugeln pendeln, Konfetti fällt:
+  eine ganze Weihnachtsszene mit reinem HTML und CSS. Dazu die zwei
+  Werkzeuge dahinter — <code>animation</code> und <code>transition</code> —
+  und ein Blick unter die Haube, was der Browser dabei an die GPU abgibt.</p>
+</header>
+
+<div class="callout tipp">
+  <span class="label">Lektüre</span>
+  <p>Nachschlagen, wenn ein Begriff unklar bleibt:
+     <a href="https://developer.mozilla.org/de/docs/Web/CSS/CSS_animations/Using_CSS_animations">MDN
+     — CSS-Animationen</a> und
+     <a href="https://developer.mozilla.org/de/docs/Web/CSS/CSS_transitions/Using_CSS_transitions">MDN
+     — CSS-Transitions</a>. Zum Vertiefen:
+     <a href="https://web.dev/articles/animations-guide">web.dev —
+     Animationsguide</a>.</p>
+</div>
+
+<section>
+  <div class="baustein">Zuerst das Ergebnis</div>
+  <p>Öffne die Szene <a href="baum.html"><strong>baum.html</strong></a>.
+  Sie läuft sofort — kein JavaScript, keine Bibliothek, kein Bild.</p>
+  <p>Bewege die Maus über eine Kugel oder den Stern. Die Kugeln glühen
+  auf, der Stern wird größer. Genau hier treffen die beiden Werkzeuge
+  aufeinander: die schwingenden Kugeln und die funkelnden Lichter sind
+  <strong>Animationen</strong>, der Hover-Effekt ist eine
+  <strong>Transition</strong>.</p>
+</section>
+
+<section>
+  <h2>Schritt 1 — Animationen: ein Ablauf auf Vorrat</h2>
+  <p>Eine Animation beschreibt einen Ablauf aus mehreren Zuständen. Die
+  Zustände stehen in einer <code>@keyframes</code>-Regel, die du frei
+  benennst. Danach sagst du einem Element, welche Regel es wie lange und
+  wie oft abspielen soll.</p>
+
+<pre>
+.licht {
+    animation: flackern 1.9s ease-in-out infinite;
+}
+
+@keyframes flackern {
+    0%, 100% {
+        opacity: .25;
+        transform: scale(.75);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+</pre>
+
+  <p>Der Browser rechnet von Keyframe zu Keyframe. Zwischen 0 % und 50 %
+  wird <code>opacity</code> also von <code>.25</code> auf <code>1</code>
+  und <code>transform</code> von <code>scale(.75)</code> auf
+  <code>scale(1.25)</code> hochgezählt. <code>infinite</code> wiederholt
+  das endlos.</p>
+
+  <p>Mit <code>alternate</code> läuft die Animation abwechselnd vor und
+  zurück. So pendeln die Kugeln, ohne dass die Keyframes den Rückweg
+  enthalten:</p>
+
+<pre>
+.kugel {
+    animation: schwingen 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes schwingen {
+    from { transform: rotate(-5deg); }
+    to   { transform: rotate(5deg); }
+}
+</pre>
+
+  <p><strong>Staffeln ohne JavaScript.</strong> Wenn alle Lichter gleichzeitig
+  starten, blinkt der ganze Baum im Gleichtakt. Jedes Licht bekommt im HTML
+  eine eigene Nummer als CSS-Variable:</p>
+
+<pre>
+&lt;span class="licht" style="--i: 0"&gt;&lt;/span&gt;
+&lt;span class="licht" style="--i: 1"&gt;&lt;/span&gt;
+&lt;span class="licht" style="--i: 2"&gt;&lt;/span&gt;
+
+.licht {
+    animation: flackern 1.9s ease-in-out
+               calc(var(--i) * -0.37s) infinite;
+}
+</pre>
+
+  <p><code>calc()</code> multipliziert die Zahl aus <code>--i</code> mit
+  <code>-0,37 s</code>. Der <strong>negative</strong> Delay startet das
+  Licht mitten im Ablauf, nicht danach. Bei einer Endlosschleife ist das der
+  Trick, damit die Szene vom ersten Bild an voll ist.</p>
+
+  <div class="quiz" data-titel="Quiz: animationen">
+    <fieldset class="frage">
+      <legend class="frage-text">Eine Kugel soll endlos sanft hin und her
+      pendeln. Welche Angabe erreicht das?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="sa-01-q1" value="0" data-grund="Richtig — infinite wiederholt, alternate wechselt die Richtung, die Keyframes brauchen dann nur Anfang und Ende."> <code>animation: schwingen 4.8s ease-in-out infinite alternate;</code></label>
+        <label><input type="checkbox" name="sa-01-q1" value="1" data-grund="Falsch — ohne alternate springt die Animation am Ende der Runde hart zum Startwert zurück."> <code>animation: schwingen 4.8s ease-in-out infinite;</code></label>
+        <label><input type="checkbox" name="sa-01-q1" value="2" data-grund="Falsch — transition kennt keine Keyframe-Namen, keine Endlosschleife und braucht eine Zustandsänderung als Auslöser."> <code>transition: schwingen 4.8s ease-in-out infinite;</code></label>
+        <label><input type="checkbox" name="sa-01-q1" value="3" data-grund="Falsch — ohne infinite läuft die Animation nur einmal und bleibt am Ende stehen; endlos wiederholen verlangt infinite."> <code>animation: schwingen 4.8s ease-in-out alternate;</code></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Ein Licht hat
+      <code>animation: flackern 8s ease-in-out -2s infinite</code>.
+      Was bewirkt der negative Delay?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="sa-01-q2" value="0" data-grund="Falsch — ein negativer Wert wartet nicht, er springt vor; warten wäre ein positiver Delay."> Die Animation startet erst nach zwei Sekunden.</label>
+        <label><input type="checkbox" data-richtig name="sa-01-q2" value="1" data-grund="Richtig — der negative Delay versetzt den Start mitten in die Schleife, das Licht ist sofort im Ablauf."> Die Animation startet bereits zwei Sekunden im Ablauf.</label>
+        <label><input type="checkbox" name="sa-01-q2" value="2" data-grund="Falsch — angehalten wird mit animation-play-state: paused, nicht mit einem negativen Delay."> Die Animation bleibt zwei Sekunden lang stehen.</label>
+        <label><input type="checkbox" name="sa-01-q2" value="3" data-grund="Falsch — die Dauer bleibt bei 8 Sekunden; der Delay verschiebt nur den Startzeitpunkt."> Die Animation läuft nur noch sechs Sekunden lang.</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Im Baum bekommt jedes Licht ein
+      <code>--i</code> und startet mit
+      <code>calc(var(--i) * -0.37s)</code>. Welche Aussagen stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="sa-01-q3" value="0" data-grund="Richtig — calc() rechnet mit der Zahl aus der CSS-Variable und liefert die Zeit für animation-delay."> <code>calc()</code> rechnet aus der Nummer in <code>--i</code> den Delay aus.</label>
+        <label><input type="checkbox" data-richtig name="sa-01-q3" value="1" data-grund="Richtig — der negative Delay startet jede Endlosschleife mitten im Ablauf; so ist die Szene sofort voll Licht."> Der negative Delay startet die Schleife mitten im Ablauf.</label>
+        <label><input type="checkbox" data-richtig name="sa-01-q3" value="2" data-grund="Richtig — --i ist eine CSS-Variable; sie darf im style-Attribut am Element gesetzt werden."> <code>--i</code> ist eine CSS-Variable und darf im HTML stehen.</label>
+        <label><input type="checkbox" name="sa-01-q3" value="3" data-grund="Falsch — das Gegenteil zeigt der Baum: CSS-Variablen und calc() erzeugen die Staffelung ganz ohne JavaScript."> Ohne JavaScript gibt es keine unterschiedlichen Delays.</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 2 — Transitions: der Weg zwischen zwei Zuständen</h2>
+  <p>Die zweite Technik ist kleiner und alltäglicher. Du willst, dass ein
+  Button beim Überfahren größer wird und die Größe weich übergleitet? Das
+  ist eine <strong>Transition</strong>:</p>
+
+<pre>
+.btn {
+    transition: transform .2s ease;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+</pre>
+
+  <p>Zwei Regeln, ein Weg: Im Normalzustand ist der Button
+  <code>scale(1)</code>, beim <code>:hover</code> wird er
+  <code>scale(1.1)</code>. <code>transition</code> sagt dem Browser, dass
+  er zwischen diesen beiden Werten interpolieren soll — <code>.2s</code>
+  lang, mit weichem Verlauf. Ohne die Transition springt der Button
+  sofort auf die neue Größe.</p>
+
+  <p>Der Auslöser ist immer eine <strong>Zustandsänderung</strong>:
+  <code>:hover</code>, <code>:focus-visible</code>, <code>:checked</code>
+  oder eine Klasse, die ein Skript umschaltet. Fällt der Auslöser weg,
+  läuft die Transition denselben Weg zurück.</p>
+
+  <p>Zwei Syntaxregeln dazu: <code>transition</code> nennt die Eigenschaft,
+  die sich ändert — hier <code>transform</code>. Und <code>animation</code>
+  erwartet immer den Namen einer <code>@keyframes</code>-Regel, keine
+  Eigenschaft.</p>
+
+  <table>
+    <tr><th></th><th>Transition</th><th>Animation</th></tr>
+    <tr><td><strong>Auslöser</strong></td>
+        <td>Zustandswechsel (<code>:hover</code> …)</td>
+        <td>startet von selbst</td></tr>
+    <tr><td><strong>Verlauf</strong></td>
+        <td>zwei Zustände, A → B</td>
+        <td>beliebig viele Keyframes</td></tr>
+    <tr><td><strong>Wiederholung</strong></td>
+        <td>nein, nur einmal je Wechsel</td>
+        <td><code>infinite</code>, <code>alternate</code></td></tr>
+    <tr><td><strong>Regel</strong></td>
+        <td><code>transition: transform .2s</code></td>
+        <td><code>@keyframes</code> + <code>animation</code></td></tr>
+    <tr><td><strong>Typisch für</strong></td>
+        <td>Hover, Fokus, Menüs</td>
+        <td>Dauerbewegung, Ladekreisel, Deko</td></tr>
+  </table>
+
+  <div class="callout achtung">
+    <span class="label">Achtung</span>
+    <p>In <code>baum.css</code> steuert die Animation der Kugeln bereits
+    <code>transform</code>. Eine Hover-Transition auf <code>transform</code>
+    bliebe deshalb unsichtbar — die Animation gewinnt. Darum blendet der
+    Hover-Effekt dort <code>box-shadow</code> ein, eine andere Eigenschaft.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: transition">
+    <fieldset class="frage">
+      <legend class="frage-text">Ein Button soll beim Überfahren größer
+      werden und weich übergleiten. Welche Regeln tun das?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="sa-01-q4" value="0" data-grund="Richtig — :hover ändert transform, transition nennt genau diese Eigenschaft und blendet den Weg über."> <code>.btn { transition: transform .2s ease; }</code> und <code>.btn:hover { transform: scale(1.1); }</code></label>
+        <label><input type="checkbox" name="sa-01-q4" value="1" data-grund="Falsch — transition muss die Eigenschaft nennen, die sich ändert: hier transform, nicht scale."> <code>.btn { transition: scale .2s ease; }</code> und <code>.btn:hover { transform: scale(1.1); }</code></label>
+        <label><input type="checkbox" name="sa-01-q4" value="2" data-grund="Falsch — animation erwartet den Namen einer @keyframes-Regel und läuft ohne Auslöser; für den Hover-Weg ist transition zuständig."> <code>.btn { animation: transform .2s ease; }</code> und <code>.btn:hover { transform: scale(1.1); }</code></label>
+        <label><input type="checkbox" name="sa-01-q4" value="3" data-grund="Falsch — so ist der Button immer groß und es gibt keinen Zustandswechsel, zwischen dem eine Transition gleiten könnte."> <code>.btn { transition: transform .2s ease; transform: scale(1.1); }</code> ohne <code>:hover</code>-Regel</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welcher Satz beschreibt den Unterschied
+      von Transition und Animation richtig?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="sa-01-q5" value="0" data-grund="Falsch — umgekehrt: die Animation läuft von selbst und endlos, die Transition braucht einen Zustandswechsel."> Die Transition läuft von selbst endlos, die Animation braucht <code>:hover</code>.</label>
+        <label><input type="checkbox" data-richtig name="sa-01-q5" value="1" data-grund="Richtig — Transition gleitet zwischen zwei Zuständen, Animation spielt Keyframes ab, mehrstufig und endlos möglich."> Die Transition gleitet zwischen zwei Zuständen, die Animation spielt Keyframes ab.</label>
+        <label><input type="checkbox" name="sa-01-q5" value="2" data-grund="Falsch — es sind zwei verschiedene Eigenschaften mit unterschiedlichen Regeln und Einsatzgebieten."> Transition und Animation sind zwei Namen für dasselbe Werkzeug und verhalten sich gleich.</label>
+        <label><input type="checkbox" name="sa-01-q5" value="3" data-grund="Falsch — eine Animation startet von selbst, sobald ihre Dauer gesetzt ist; sie braucht keinen Hover."> Eine Animation startet nur dann, wenn der Benutzer mit der Maus über das Element fährt.</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Warum blendet der Hover-Effekt der Kugeln
+      <code>box-shadow</code> ein und nicht einen größeren
+      <code>transform</code>?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="sa-01-q6" value="0" data-grund="Falsch — box-shadow ist sogar teurer als transform, weil es Paint auslöst; schnell läuft es nicht deshalb."> Weil <code>box-shadow</code> auf der GPU schneller läuft als <code>transform</code>.</label>
+        <label><input type="checkbox" data-richtig name="sa-01-q6" value="1" data-grund="Richtig — die Schwing-Animation steuert transform; eine Transition auf derselben Eigenschaft käme dagegen nicht an."> Weil die laufende Animation <code>transform</code> schon steuert.</label>
+        <label><input type="checkbox" name="sa-01-q6" value="2" data-grund="Falsch — Transitions funktionieren mit jeder animierbaren Eigenschaft, nicht nur mit Farben."> Weil Transitions nur auf Farben funktionieren.</label>
+        <label><input type="checkbox" name="sa-01-q6" value="3" data-grund="Falsch — :hover funktioniert mit transform einwandfrei, solange keine Animation dieselbe Eigenschaft belegt."> Weil <code>:hover</code> mit <code>transform</code> grundsätzlich nicht funktioniert.</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 3 — Was der Browser macht (und wo die GPU hilft)</h2>
+  <p>Bevor ein Bild auf dem Schirm erscheint, durchläuft der Browser
+  mehrere Schritte. Für Bewegung sind diese vier wichtig:</p>
+
+<pre>
+Style  →  Layout  →  Paint  →  Composite
+welche   Position   Pixel in   Schichten
+Regel    & Größe    Schichten  auf der GPU
+gilt     rechnen    malen      stapeln
+</pre>
+
+  <ul>
+    <li><strong>Layout:</strong> Wo steht welches Element, wie groß ist
+    es? <code>width</code>, <code>height</code>, <code>top</code>,
+    <code>left</code> und <code>margin</code> landen hier — und reißen
+    Nachbarn mit.</li>
+    <li><strong>Paint:</strong> Pixel malen. <code>box-shadow</code>,
+    <code>background</code>, <code>border-radius</code> kosten hier.</li>
+    <li><strong>Composite:</strong> Fertige Schichten werden auf der GPU
+    gestapelt, verschoben und transparent geblendet. Das ist der billige
+    Teil.</li>
+  </ul>
+
+  <p>Genau darum animiert <code>baum.css</code> nur <code>transform</code>
+  und <code>opacity</code>. Diese beiden gelten als die klassischen
+  <strong>Compositor-Eigenschaften</strong>: Der Browser kann sie ohne
+  neues Layout und ohne neues Paint ausführen. Chrome kann inzwischen
+  mehr — aber auf diese zwei kann man sich verlassen.</p>
+
+  <p>Ein Element, das per <code>transform</code> oder <code>opacity</code>
+  animiert wird, bekommt meist eine eigene <strong>Compositing-Schicht</strong>.
+  Sie wird einmal in eine Textur gemalt und liegt im GPU-Speicher. Pro Bild
+  muss die GPU nur neue Position oder Deckkraft anwenden. Das passiert im
+  <strong>Compositor-Thread</strong> — also auch dann, wenn der
+  Haupt-Thread gerade mit JavaScript beschäftigt ist.</p>
+
+  <p>Schichten sind aber nicht gratis: Jede Textur kostet Speicher, und
+  auf dem Handy auch Akku. <code>will-change: transform</code> bittet den
+  Browser frühzeitig um eine Schicht — sinnvoll, knapp dosiert, nicht auf
+  jedes Element. In den DevTools (Werkzeuge → Rendering) zeigt
+  <em>Paint flashing</em> grün, was neu gemalt wird, und
+  <em>Layer borders</em> die Schichtgrenzen.</p>
+
+  <p>Und bewegte Bilder sind nicht für alle schön: Manche Menschen werden
+  von Dauerbewegung oder Flackern unwohl. <code>baum.css</code> respektiert
+  darum <code>prefers-reduced-motion: reduce</code> und zeigt dann ein
+  ruhiges Standbild.</p>
+
+  <div class="quiz" data-titel="Quiz: gpu">
+    <fieldset class="frage">
+      <legend class="frage-text">In welcher Reihenfolge laufen die Schritte
+      beim Rendern?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="sa-01-q7" value="0" data-grund="Falsch — gemalt wird erst, wenn Position und Größe feststehen; vor dem Layout kann nichts sinnvoll gemalt werden."> Paint, Layout, Style, Composite</label>
+        <label><input type="checkbox" data-richtig name="sa-01-q7" value="1" data-grund="Richtig — zuerst werden Regeln angewandt, dann Position und Größe gerechnet, dann Pixel gemalt und zuletzt Schichten kombiniert."> Style, Layout, Paint, Composite</label>
+        <label><input type="checkbox" name="sa-01-q7" value="2" data-grund="Falsch — Composite ist der letzte Schritt, nicht der erste; die Schichten müssen dafür schon fertig sein."> Composite, Style, Paint, Layout</label>
+        <label><input type="checkbox" name="sa-01-q7" value="3" data-grund="Falsch — Layout vor Paint; die Position muss feststehen, bevor Pixel gemalt werden."> Style, Paint, Layout, Composite</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Eigenschaft ist am günstigsten zu
+      animieren?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="sa-01-q8" value="0" data-grund="Falsch — width ändert Layout und Paint; Nachbarn müssen neu gerechnet und alles neu gemalt werden."> <code>width</code></label>
+        <label><input type="checkbox" name="sa-01-q8" value="1" data-grund="Falsch — box-shadow muss in jedem Bild neu gemalt werden, Layout bleibt aber unberührt."> <code>box-shadow</code></label>
+        <label><input type="checkbox" data-richtig name="sa-01-q8" value="2" data-grund="Richtig — transform ist eine klassische Compositor-Eigenschaft: kein Layout, kein Paint, nur die GPU-Schicht wird bewegt."> <code>transform</code></label>
+        <label><input type="checkbox" name="sa-01-q8" value="3" data-grund="Falsch — top verschiebt die Position und löst damit Layout und Paint aus."> <code>top</code></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zu Schichten und GPU
+      stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="sa-01-q9" value="0" data-grund="Richtig — jede Compositing-Schicht wird als Textur im GPU-Speicher gehalten, auch wenn sie klein ist."> Eine eigene Schicht kostet GPU-Speicher.</label>
+        <label><input type="checkbox" data-richtig name="sa-01-q9" value="1" data-grund="Richtig — transform und opacity sind die klassischen Eigenschaften, die der Compositor ohne Layout und Paint animiert."> <code>transform</code> und <code>opacity</code> sind klassische Compositor-Eigenschaften.</label>
+        <label><input type="checkbox" name="sa-01-q9" value="2" data-grund="Falsch — der Aufruf erzeugt viele Schichten; Speicher und Verwaltung kosten mehr, als sie bringen."> <code>will-change</code> auf jedem Element macht die Seite immer schneller.</label>
+        <label><input type="checkbox" data-richtig name="sa-01-q9" value="3" data-grund="Richtig — der Compositor-Thread arbeitet unabhängig vom Haupt-Thread; die Animation bleibt flüssig, auch wenn dort JavaScript läuft."> Compositor-Animationen laufen auch bei beschäftigtem Haupt-Thread weiter.</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <div class="baustein">Jetzt du!</div>
+  <ol>
+    <li><strong>Lichter-Rhythmus:</strong> Ändere in <code>baum.css</code>
+    die Dauer <code>1.9s</code> und den Faktor <code>-0.37s</code>.
+    Beschreibe, was mit dem Muster passiert.</li>
+    <li><strong>Der Kampf um <code>transform</code>:</strong> Ersetze bei
+    einer Kugel die <code>box-shadow</code>-Transition durch
+    <code>transition: transform .3s</code>. Warum tut sich beim Hover
+    nichts?</li>
+    <li><strong>Teuer gegen billig:</strong> Baue eine Kugel-Animation auf
+    <code>width</code> um und beobachte beide Varianten in den DevTools
+    (Paint flashing). Was siehst du?</li>
+  </ol>
+</section>
+
+<details class="lehrplan">
+  <summary>Lehrplan &amp; Einordnung</summary>
+  <ul>
+    <li><strong>Lehrplan:</strong> „5. Webprogrammierung und Mobile
+      Computing“, Anlage 1.10 (BGBl. II Nr. 262/2015 idF BGBl. II Nr.
+      383/2021), Kompetenzmodul 3 — „Formatierungstechniken“</li>
+    <li><strong>Einordnung:</strong> schulautonome Erweiterung im WS
+      (nicht im Semesterplan verortet), baut auf KM3-03 (Box-Model),
+      KM3-04 (Selektoren, <code>:hover</code>) und KM3-05/06 (Layout) auf;
+      kein Prüfungsstoff der WÜ</li>
+    <li><strong>Runtime:</strong> Browser + DevTools; <code>baum.html</code>
+      mit verlinktem <code>baum.css</code>, kein JavaScript, kein Build —
+      Auslieferung über <code>./serve.sh</code></li>
+  </ul>
+</details>
+
+<footer class="navi">
+  <p><strong>Quelle zum Weiterlesen:</strong>
+  <a href="https://developer.mozilla.org/de/docs/Web/CSS/CSS_animations/Using_CSS_animations">MDN
+  — CSS-Animationen</a> ·
+  <a href="https://developer.mozilla.org/de/docs/Web/CSS/CSS_transitions/Using_CSS_transitions">MDN
+  — CSS-Transitions</a> ·
+  <a href="https://developer.mozilla.org/de/docs/Web/CSS/will-change">MDN
+  — will-change</a> ·
+  <a href="https://web.dev/articles/animations-guide">web.dev —
+  Animationsguide</a> ·
+  <a href="https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count">web.dev
+  — Compositor-Eigenschaften &amp; Schichten</a>.</p>
+  <p>Zurück zum Überblick: <a href="../../index.html">Lernplattform</a> ·
+    Demo: <a href="baum.html">Weihnachtsbaum</a> ·
+    Vorher: <a href="../KM3-06-css-grid/lesson.html">KM3-06 — CSS Grid</a></p>
+</footer>
+
+</body>
+</html>
