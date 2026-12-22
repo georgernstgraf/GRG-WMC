@@ -3,23 +3,35 @@ type: State
 title: STATE — GRG-WMC
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [wmc, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:51:03Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:58:26Z}
+verified: { by: opencode/knowledge-persistence, at: 2026-12-22T14:58:26Z }
 status: stable
 sources:
   - id: issue-21
     resource: https://github.com/georgernstgraf/GRG-WMC/issues/21
     title: Lernplattform: Docs-Seitenleisten aus Lesson-Manifest (Navigation links, Inhaltsverzeichnis rechts) + Landing Page
+  - id: issue-22
+    resource: https://github.com/georgernstgraf/GRG-WMC/issues/22
+    title: Lernplattform: ☰ auf der Landing Page öffnet das Menü nicht (fehlender Null-Schutz in assets/nav.js)
 ---
 # Project State
 
 Current status as of 2026-12-22.
 
 ## Current Focus
-**Lernplattform (#21, closing):** Die Lernplattform nutzt das Docs-Sidebar-Muster aus GRG-PMM: Das Lesson-Manifest `assets/lessons.js` (3 Gruppen, 8 Lessons) ist die einzige Quelle; `assets/nav.js` rendert daraus die Landing-Liste auf Root-`index.html` und die zwei Klappenpanels (☰ Navigation links, ≡ In-Page-TOC rechts) auf Landing und `unterricht/`-Seiten (#21). GitHub Pages veröffentlicht nur `index.html`, `assets/` und `unterricht/` (`.github/workflows/pages.yml`). Neue Lessons werden im Manifest eingetragen.
+**Lernplattform (#22, closing):** ☰ auf der Landing Page öffnet das Menü wieder — `panelVerdrahten` in `assets/nav.js` sichert `anderes.dialog` an beiden Stellen gegen `null` ab (Landing hat kein TOC-Panel), der Code ab `(function () {` ist wieder byte-identisch in GRG-PMM/GRG-SWP/GRG-INFI/GRG-WMC. Die Lernplattform nutzt das Docs-Sidebar-Muster aus GRG-PMM: Das Lesson-Manifest `assets/lessons.js` (3 Gruppen, 8 Lessons) ist die einzige Quelle; `assets/nav.js` rendert daraus die Landing-Liste auf Root-`index.html` und die zwei Klappenpanels (☰ Navigation links, ≡ In-Page-TOC rechts) auf Landing und `unterricht/`-Seiten (#21). GitHub Pages veröffentlicht nur `index.html`, `assets/` und `unterricht/` (`.github/workflows/pages.yml`). Neue Lessons werden im Manifest eingetragen.
 
 Mini-Hono-Referenz (#3) ist als lauffähiger Rumpf in `Beispielprojekte/hono_on_deno/` gebaut; der React-Referenzshop `Beispielprojekte/react_deno_hono/` konsumiert diese API (React 19, Pico CSS, Vite 8 auf Deno, `deno test`). Nächster Fokus: Jahr-2-Tooling (Node/Vite) + optionale #3-Restteile (JWT, RFC-7807, WS).
 
 ## Completed (this cycle)
+- [x] 2026-12-22 — #22 (closing) **Landing-☰ öffnet das Menü wieder**:
+      Null-Schutz in `panelVerdrahten` (`assets/nav.js`, zwei Zeilen:
+      `anderes && anderes.dialog && anderes.dialog.open`); Diff ab
+      `(function () {` gegen GRG-SWP leer. Verifiziert: Headless-Chrome
+      Landing-☰ und Lesson-Regression lokal `/` und `/GRG-WMC/` (375/1440 px,
+      keine Konsolenfehler, 8 Links, `:modal`, Esc-Fokusrückkehr; 44/44 +
+      Alt-Suite 55/55) und live auf `https://georgernstgraf.github.io/GRG-WMC/`
+      nach Pages-Deploy (16/16).
 - [x] 2026-12-22 — #21 (closing) **Docs-Seitenleisten aus Lesson-Manifest + Landing Page**:
       `assets/lessons.js` (3 Gruppen, 8 Lessons), `assets/nav.js` (GRG-PMM-Code
       byte-identisch), `assets/loader.js` (`lessons.js` vor `nav.js`), Docs-Panels-CSS
