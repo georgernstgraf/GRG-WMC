@@ -1,7 +1,7 @@
 # WS-Projekt: Persönliche Website
 
 **Für:** 3aaif und 3caif  
-**Abgabe:** **2027-01-23 00:00** (Freitag Nacht)  
+**Abgabe:** Termin und Form laut `README.md` deiner Klasse  
 **Abgabeform:** Link zum Repository per Mail an <grafg@spengergasse.at>  
 **Peer-Review:** mit [`PEER_REVIEW.md`](./PEER_REVIEW.md) in der folgenden Unterrichtsstunde
 
@@ -169,19 +169,19 @@ Bereich nicht gewertet wird.
 
 ---
 
-## Ablauf & Termine
+## Ablauf
 
-1. **Bis 2026-12-22:** Thema und Seitenplan grob skizzieren (3–4 Stichpunkte
-   reichen) – noch keine Abgabe nötig.
-2. **Ab Weihnachten bis 2027-01-22:** regelmäßig bauen und committen. Jede
-   Woche mindestens ein sinnvoller Commit.
-3. **2027-01-23 00:00:** Abgabe – Repository-Link per Mail an
-   <grafg@spengergasse.at> mit Betreff `WS-Projekt <Klasse> <Name>`.
+1. **Start:** Thema und Seitenplan grob skizzieren (3–4 Stichpunkte reichen) –
+   noch keine Abgabe nötig.
+2. **Umsetzung:** regelmäßig bauen und committen. Jede Woche mindestens ein
+   sinnvoller Commit.
+3. **Abgabe:** Repository-Link per Mail an <grafg@spengergasse.at> mit Betreff
+   `WS-Projekt <Klasse> <Name>` – **Termin laut `README.md` deiner Klasse**.
 4. **Folgende Unterrichtsstunde:** **Peer-Review** mit
    [`PEER_REVIEW.md`](./PEER_REVIEW.md) – du gibst deine Website einem anderen
    Team zum Testen und bekommst Feedback.
 
-**Nachreichung:** bis zu einer Woche nach der Deadline möglich, zählt 75 %.
+**Nachreichung:** bis zu einer Woche nach der Abgabe möglich, zählt 75 %.
 Danach nur mehr nach Absprache.
 
 ---
