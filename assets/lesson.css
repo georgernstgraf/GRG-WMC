@@ -724,3 +724,204 @@ footer.ausblick {
     .quiz--lern .infokugel,
     .quiz--lern .infoblase { display: none !important; }
 }
+
+/* =========================================================================
+   Docs-Panels (#21): Lernplattform-Navigation + In-Page-TOC (assets/nav.js).
+   Beide Panels sind klappbar, Standard zu — die Lesson-Spalte bleibt für
+   Unterricht/Beamer unangetastet. Natives <dialog> liegt im Top-Layer über
+   Badge; ::backdrop liefert den Abdunklungs-Scrim.
+   Unterm Tablet-Breakpoint ist die Toggle-Leiste eine Sticky-Topbar, ab
+   da hängen die beiden Toggles frei in den Randzonen (dort kollidieren
+   sie nie mit der zentrierten 56rem-Spalte).
+   ========================================================================= */
+.site-chrome {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    /* gegen das body-Padding: Leiste an die Viewport-Kanten ziehen */
+    margin: -2rem -1.25rem 1.5rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-toggle {
+    flex: 0 0 auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.panel-toggle:hover { border-color: var(--muted); color: var(--ink); }
+.panel-toggle[aria-expanded="true"] { background: var(--code-bg); border-color: var(--muted); }
+/* [hidden] explizit: die Autor-Regel oben schlägt die UA-Defaults (siehe
+   Infokugel-Präzedenz) — z. B. fehlt der TOC-Toggle auf der Landing */
+.panel-toggle[hidden] { display: none !important; }
+
+.panel-schliessen {
+    float: right;
+    width: 1.8rem;
+    height: 1.8rem;
+    margin-left: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace;
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    cursor: pointer;
+}
+.panel-schliessen:hover { color: var(--ink); border-color: var(--muted); }
+
+dialog.site-panel {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    background: var(--paper);
+    color: var(--ink);
+    width: min(21rem, 92vw);
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+dialog.site-panel::backdrop { background: rgba(15, 15, 12, 0.45); }
+:root[data-theme="dark"] dialog.site-panel::backdrop { background: rgba(0, 0, 0, 0.6); }
+
+@media (min-width: 992px) {
+    /* Ab Tablet: keine Topbar mehr — die Toggles hängen frei an den Ecken,
+       die Panels sind feste Seitenspalten */
+    .site-chrome {
+        position: static;
+        display: block;
+        height: 0;
+        margin: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+    }
+    .site-chrome .panel-toggle { position: fixed; top: 0.6rem; z-index: 900; }
+    .site-chrome #site-nav-toggle { left: 0.6rem; }
+    .site-chrome #page-toc-toggle { right: 0.6rem; }
+    dialog.site-nav-panel {
+        position: fixed;
+        top: 1rem;
+        bottom: 1rem;
+        left: 1rem;
+        margin: 0;
+        height: auto;
+        max-height: none;
+    }
+    dialog.site-toc-panel {
+        position: fixed;
+        top: 1rem;
+        bottom: 1rem;
+        left: auto;
+        right: 1rem;
+        margin: 0;
+        height: auto;
+        max-height: none;
+    }
+}
+
+/* Sidebar: Lessons je Gruppe, aktuelle Lesson markiert */
+.site-nav .nav-gruppe { margin-bottom: 1.1rem; }
+.site-nav .nav-gruppe:last-child { margin-bottom: 0; }
+.nav-liste {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    font-size: 0.92rem;
+}
+.nav-liste a {
+    display: block;
+    padding: 0.22rem 0.4rem;
+    border-radius: 3px;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.35;
+}
+.nav-liste a:hover { background: var(--code-bg); }
+.nav-liste a[aria-current="page"] {
+    background: var(--code-bg);
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* TOC: h2 mit eingerückten h3, Leseposition hervorgehoben */
+.toc-liste {
+    list-style: none;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    font-size: 0.9rem;
+}
+.toc-liste ul {
+    list-style: none;
+    margin: 0 0 0 0.55rem;
+    padding: 0 0 0 0.4rem;
+    border-left: 1px solid var(--line);
+}
+.toc-liste a {
+    display: block;
+    padding: 0.16rem 0.35rem;
+    border-radius: 3px;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.3;
+}
+.toc-liste a:hover { background: var(--code-bg); }
+.toc-liste a[aria-current="location"] {
+    background: var(--code-bg);
+    color: var(--accent);
+    font-weight: bold;
+}
+/* Übergeordneter h2, wenn eines seiner h3 aktiv ist */
+.toc-liste li.eltern-aktiv > a { color: var(--accent); }
+
+/* Scroll-Lock solange ein Panel offen ist. scrollbar-gutter hält die
+   Spaltenbreite stabil — ohne ihn verschwindet die Scrollleiste, der
+   Inhalt springt um die Scrollbreite und tables.js misst nicht neu. */
+html.site-locked { overflow: hidden; scrollbar-gutter: stable; }
+
+/* Ankersprünge aus dem TOC dürfen nicht hinter der mobilen Topbar enden */
+h2[id], h3[id] { scroll-margin-top: 3.6rem; }
+@media (min-width: 992px) {
+    h2[id], h3[id] { scroll-margin-top: 0.8rem; }
+}
+
+/* Ein-/Ausblenden nur, wenn Bewegung ausdrücklich okay ist */
+@media (prefers-reduced-motion: no-preference) {
+    dialog.site-panel[open] { animation: site-panel-ein 0.16s ease-out; }
+    @keyframes site-panel-ein { from { opacity: 0; } }
+}
+
+@media print {
+    /* Panels und Toggles sind Bildschirm-Chrome (Präzedenz: Badge);
+       gedruckt wird immer die reine Lesespalte — auch wenn beim Drucken
+       ein Panel offen war, sonst schneidet overflow:hidden nach Seite 1 ab. */
+    .site-chrome,
+    dialog.site-panel { display: none !important; }
+    html.site-locked {
+        overflow: visible !important;
+        scrollbar-gutter: auto;
+    }
+}

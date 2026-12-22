@@ -21,47 +21,18 @@
         <p>Das ist die <strong>Lernplattform</strong>: die vorbereiteten Lektionen aus
         <code>unterricht/</code>. Klicke eine Lektion an — jede führt am Ende zur nächsten.
         Mit dem Button oben rechts schaltest du zwischen <strong>Hell</strong> und
-        <strong>Dunkel</strong>. Lokal über <code>./serve.sh</code> (nie <code>file://</code>).</p>
+        <strong>Dunkel</strong>. Navigation: das <strong>☰</strong> öffnet die Lesson-Liste;
+        auf Lesson-Seiten öffnet <strong>≡</strong> das Inhaltsverzeichnis der aktuellen
+        Seite. Lokal über <code>./serve.sh</code> (nie <code>file://</code>).</p>
     </div>
 
-    <h2>KM3 — Webseiten: Auszeichnung, Formatierung, Skript-Einstieg (Jahr 1)</h2>
-    <table>
-        <tr><th>#</th><th>Lektion</th><th>Worum geht's</th></tr>
-        <tr><td>01</td>
-            <td><a href="unterricht/KM3-01-tooling-git/lesson.html">Werkzeuge &amp; Git</a></td>
-            <td>Vom leeren Ordner ins Repository: Tooling, Terminal, Git-Workflow</td></tr>
-        <tr><td>02</td>
-            <td><a href="unterricht/KM3-02-html-basics/lesson.html">HTML-Grundlagen</a></td>
-            <td>Struktur statt Deko: die „Über mich“-Seite</td></tr>
-        <tr><td>03</td>
-            <td><a href="unterricht/KM3-03-css-basics/lesson.html">CSS-Grundlagen</a></td>
-            <td>Drei Wege zur Formatierung — und das Box-Model</td></tr>
-        <tr><td>04</td>
-            <td><a href="unterricht/KM3-04-css-selektoren/lesson.html">CSS-Selektoren</a></td>
-            <td>Der Selektor als Adresse: Kombinatoren, Struktur, Zustand, Attribute, Spezifität — mit Selektoren-Labor</td></tr>
-        <tr><td>05</td>
-            <td><a href="unterricht/KM3-05-flexbox/lesson.html">Flexbox</a></td>
-            <td>Haupt- und Querachse, Verteilen, Ausrichten, Wachsen — der Merch-Stand als Übung</td></tr>
-        <tr><td>06</td>
-            <td><a href="unterricht/KM3-06-css-grid/lesson.html">CSS Grid</a></td>
-            <td>Zeilen und Spalten auf einmal: <code>fr</code>, Linien, Template-Areas, <code>auto-fit</code> — die Termine-Seite</td></tr>
-    </table>
-
-    <h2>SA — Schulautonome Themen (Jahr 1)</h2>
-    <table>
-        <tr><th>#</th><th>Lektion</th><th>Worum geht's</th></tr>
-        <tr><td>01</td>
-            <td><a href="unterricht/SA-01-css-animationen/lesson.html">CSS-Animationen</a></td>
-            <td>Lichter, Kugeln, Konfetti: <code>@keyframes</code>, <code>transition</code> und wie der Browser Animationen an die GPU abgibt — mit Weihnachtsbaum-Demo</td></tr>
-    </table>
-
-    <h2>KM8 — Webservices, Formulare &amp; REST (Jahr 2)</h2>
-    <table>
-        <tr><th>#</th><th>Lektion</th><th>Worum geht's</th></tr>
-        <tr><td>01</td>
-            <td><a href="unterricht/KM8-01-html-formulare/lesson.html">HTML-Formulare &amp; HTTP-POST</a></td>
-            <td>Vom Formular zum Server: action, method, GET vs. POST und der Request dahinter</td></tr>
-    </table>
+    <!-- Die Liste rendert assets/nav.js aus dem Manifest assets/lessons.js
+         (Single Source of Truth, #21) — ohne JavaScript bleibt diese Stelle leer. -->
+    <div id="lesson-index">
+        <p class="cmt">Die Lektionsliste wird von <code>assets/nav.js</code> aus dem
+        Manifest <code>assets/lessons.js</code> gerendert — ohne JavaScript bleibt
+        diese Stelle leer.</p>
+    </div>
 
     <p class="meta">Repository:
         <a href="https://github.com/georgernstgraf/GRG-WMC">github.com/georgernstgraf/GRG-WMC</a></p>

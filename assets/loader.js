@@ -6,8 +6,10 @@
        (…/assets/loader.js → …/), ohne dass ein Repo-Name im Code steht;
      - injiziert die seitenspezifischen Assets laut data-Attributen
        (data-css, data-js — je eine Komma-Liste von Dateinamen in assets/);
-     - lädt immer assets/site.js (Konfiguration) und
-       assets/github-pages-link.js (Badge).
+     - lädt immer assets/site.js (Konfiguration), assets/tables.js
+       (Tabellen-Querscroll) und assets/github-pages-link.js (Badge) sowie
+       das Lesson-Manifest und die Docs-Panels (assets/lessons.js und
+       assets/nav.js — Daten vor Logik, #21).
 
    Eingebunden wird der Loader über die Inline-Probe im <head> jeder Seite,
    die die Ahnen-Verzeichnisse abläuft, bis …/assets/loader.js gefunden ist.
@@ -48,8 +50,11 @@
   liste("data-css").forEach(css);
   liste("data-js").forEach(js);
 
-  // Konfiguration zuerst, danach der Badge.
+  // Konfiguration, Tabellen, Badge — dann die Docs-Panels (#21):
+  // Manifest (Daten) vor nav.js (Logik).
   js("site.js");
   js("tables.js");
   js("github-pages-link.js");
+  js("lessons.js");
+  js("nav.js");
 })();
