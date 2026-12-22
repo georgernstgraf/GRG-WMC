@@ -16,6 +16,15 @@ Branch: main
 - [ ] POS-Abstimmung (Auth/REST-Design, produktive Projekt-API) mit Kolleg:innen — orga-seitig, Ergebnis in `lehrplan/jg2-einheiten.md` → Offene Punkte eintragen.
 
 ## Kontext für die nächste Session
+- **SA-01 CSS-Animationen (2026-12-22, #19):** kleine schulautonome
+  Weihnachtsstunde, bewusst ohne 90-Minuten-Vorgabe und ohne `aufgabe.md`
+  (Abweichung vom create-lesson-Skill, mit Georg abgesprochen).
+  `unterricht/SA-01-css-animationen/` enthält `baum.html` + `baum.css`
+  (reine CSS-Szene: Lichter, Kugeln, Konfetti, Stern; nur
+  `transform`/`opacity`, Hover-Transitions, `prefers-reduced-motion`) und
+  `lesson.html` (Keyframes/`animation`, `transition` vs. `animation`,
+  GPU/Rendering-Pipeline; 3 Mini-Quizzes mit 9 Fragen). Gelistet im
+  Navigator unter „SA — Schulautonome Themen“, Begriffe im `GLOSSAR.md`.
 - **KM3-06 CSS Grid (2026-11-24, #14):** Prepared Lesson
   `unterricht/KM3-06-css-grid/` (`lesson.html` + `aufgabe.md`). Inhalt:
   `display: grid` (zwei Richtungen, Auto-Placement, leere Zellen bleiben),

@@ -85,11 +85,14 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 
 | Begriff | Kurzerklärung & Kontext |
 |---|---|
+| Animation | `@keyframes` + `animation`: Ablauf aus mehreren Zuständen, startet von selbst und kann endlos oder alternierend (`alternate`) laufen; Gegenstück zur Transition — CSS-Animationen (SA-01) |
 | `application/x-www-form-urlencoded` | Standard-`enctype` eines Formulars: Body als `schlüssel=wert`-Paare, mit `&` verbunden (Leerzeichen → `+`) — HTML-Formulare & HTTP-POST (KM8-01) |
 | Attribut-Selektor | `[attr]`, `[attr="…"]` und die Operatoren `^=`, `$=`, `*=`, `~=`, `\|=`: prüft Attribute statt Klassen; `~=` verlangt ein ganzes Wort, `*=` einen Teilstring — CSS-Selektoren (KM3-04) |
 | async function | Funktion, die implizit ein `Promise` zurückgibt; `await` nur darin (bzw. auf Modulebene) erlaubt — Diagnostik-Rep UE 1 (KM3/KM7, Block WS) |
 | await | Operator: entpackt Fulfillment-Wert eines `Promise`s; bei Rejection wird die Exception geworfen (→ try/catch) — Diagnostik-Rep UE 1 (KM3/KM7, Block WS) |
 | `auto-fit` / `auto-fill` | Werte für `repeat()` in `grid-template-columns`: `auto-fit` streicht leere Spuren (die Karten teilen sich den Platz), `auto-fill` behält sie (die Karten bleiben schmal) — CSS Grid (KM3-06) |
+| Compositing-Schicht | Eigene GPU-Ebene, die ein Element beim Animieren von `transform`/`opacity` bekommt: einmal in eine Textur gerastert, kostet GPU-Speicher — CSS-Animationen (SA-01) |
+| Compositor-Thread | Browser-Thread, der fertige Schichten unabhängig vom Haupt-Thread stapelt; Compositor-Eigenschaften (`transform`, `opacity`) laufen hier — CSS-Animationen (SA-01) |
 | CORS | Cross-Origin Resource Sharing — Grund, warum Backend `/static` + `/api` unter einem Origin liefert (Jahr 2 WS UE 11) |
 | CSP | Content Security Policy — Client-Security (Jahr 2 SS UE 8) |
 | Deno | Runtime für WMC-Demos/Lektionen: führt TypeScript direkt aus (`deno run`), Typ-Prüfung via `deno check` — bewusst **nicht Node** (Node-LTS nur Jahr-2-Vite-Tooling) |
@@ -104,6 +107,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | Hauptachse | Achse entlang `flex-direction`: bei `row` waagrecht, bei `column` senkrecht. `flex-basis` und `justify-content` wirken auf ihr; die Querachse dreht mit (dort wirken `align-items`/`align-self`) — Flexbox (KM3-05) |
 | implizite Zeile | Automatisch angelegte Rasterzeile für Kinder ohne Zeilenangabe; Höhe über `grid-auto-rows` (z. B. `minmax(8rem, auto)`) — CSS Grid (KM3-06) |
 | JWT | JSON Web Token — Auth-Client-Flow (WS UE 10): Token-Ablage, 401-Handling |
+| Keyframes | `@keyframes name { 0% { … } 100% { … } }`: Schlüsselbilder eines Animationsablaufs, zwischen denen der Browser interpoliert — CSS-Animationen (SA-01) |
 | Kombinator | Verbindung zweier Selektoren: Leerzeichen (Nachfahre), `>` (Kind), `+` (direkter Nachbar), `~` (alle folgenden Geschwister) — CSS-Selektoren (KM3-04) |
 | Live Server | VS-Code-Extension für statisches Dev-Hosting (Jahr 1); Lessons laufen lokal auch im **VS-Code-Browser** (Simple Browser/Live Preview) — immer per Server-URL, nie `file://` |
 | Manifest | Web App Manifest — PWA-Kern (SS UE 2): name, icons, `display`, `theme_color` |
@@ -122,7 +126,9 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | Service Worker | Browser-Proxy-Script: Cache, Offline, Background-Sync, Update-Flow (SS UE 3–4) |
 | SPA/MPA | Single/Multi-Page-Application — Router-Reload-Frage → SPA-Fallback (WS UE 8/11) |
 | Spezifität | Rangordnung 0-0-1 (Element) < 0-1-0 (Klasse/Attribut/Pseudoklasse) < 1-0-0 (ID) < `style`-Attribut; bei Gleichstand gewinnt die spätere Regel, `!important` schlägt alles — CSS-Selektoren (KM3-04) |
+| Transition | Sanfter Übergang einer Eigenschaft zwischen zwei Zuständen, ausgelöst durch Zustandswechsel (`:hover`, `:focus-visible`, `:checked`): `transition: transform .2s ease` — CSS-Animationen (SA-01) |
 | TS | TypeScript — Jahr 2 durchgehend (Jahr 1 nur Intro mit Deno-Transpilation) |
 | Vite | Build-Tool/Dev-Server (Node/npm) — Scaffold, Build, `import.meta.env` (WS UE 2) |
 | Vitest | Test-Runner im Vite-Ökosystem (WS UE 12) |
 | WebSockets | Zustands-erhaltende Echtzeitverbindung; `WebSocket`-API, Reconnect (SS UE 6) |
+| `will-change` | Hinweis an den Browser, frühzeitig eine Compositing-Schicht anzulegen; sparsam einsetzen, jede Schicht kostet Speicher und Akku — CSS-Animationen (SA-01) |

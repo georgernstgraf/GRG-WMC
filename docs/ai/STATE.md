@@ -1,6 +1,6 @@
 # Project State
 
-Current status as of 2026-11-24.
+Current status as of 2026-12-22.
 
 ## Current Focus
 **Lernplattform (#7):** Der Markdown-SPA-Viewer ist durch einen **statischen Navigator** `index.html` ersetzt; GitHub Pages veröffentlicht nur `index.html`, `assets/` und `unterricht/` (`.github/workflows/pages.yml`, `build_type: workflow`). Der Navigator verlinkt die Prepared Lessons `KM3-01`–`KM3-06` unter `unterricht/KM3-<NN>-<slug>/` (Retrofit 2026-10-05).
@@ -8,6 +8,17 @@ Current status as of 2026-11-24.
 Mini-Hono-Referenz (#3) ist als lauffähiger Rumpf in `Beispielprojekte/hono_on_deno/` gebaut; der React-Referenzshop `Beispielprojekte/react_deno_hono/` konsumiert diese API (React 19, Pico CSS, Vite 8 auf Deno, `deno test`). Nächster Fokus: Jahr-2-Tooling (Node/Vite) + optionale #3-Restteile (JWT, RFC-7807, WS).
 
 ## Completed (this cycle)
+- [x] 2026-12-22 — #19 **SA-01 CSS-Animationen** (`unterricht/SA-01-css-animationen/`:
+      `baum.html`, `baum.css`, `lesson.html`): kleine schulautonome
+      Weihnachtsstunde (bewusst ohne 90-Minuten-Vorgabe und ohne `aufgabe.md`);
+      reine CSS-Szene (Lichter, Kugeln, Konfetti, Stern; nur
+      `transform`/`opacity`, Hover-Transitions, `prefers-reduced-motion`) +
+      Lesson zu `@keyframes`/`animation`, `transition` vs. `animation` und
+      GPU/Rendering-Pipeline mit 3 Mini-Quizzes (9 Fragen, Format 2.1);
+      gelistet unter „SA — Schulautonome Themen“, Begriffe im `GLOSSAR.md`.
+      Verifiziert: headless Chrome (kein JS, keine externen Requests,
+      Reduced-Motion-Standbild), Quiz-Interaktion inkl. Reset per CDP,
+      relative Links, Quiz-Blindprobe.
 - [x] 2026-11-24 — #14 Lesson **KM3-06 CSS Grid** (`unterricht/KM3-06-css-grid/`:
       `lesson.html`, `aufgabe.md`): 6 Schritte von `display: grid` über
       `fr`/`repeat()`/`minmax()`, Linien-Platzierung, `grid-template-areas`,
